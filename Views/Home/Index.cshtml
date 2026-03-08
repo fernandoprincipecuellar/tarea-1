@@ -1,8 +1,73 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model tarea_1.Models.GameJamRegistration
+@{
+    ViewData["Title"] = "Registro GameJam";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-     
+<div class="registration-container">
+    <div class="registration-card">
+        <div class="registration-header">
+            <h2>🎮 Registro para el GameJam</h2>
+            <p>Únete a la diversión y crea juegos increíbles</p>
+        </div>
+        <div class="registration-body">
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-info text-center mb-4">
+                    @ViewBag.Message
+                </div>
+            }
+
+            <form asp-action="Index" method="post" class="needs-validation" novalidate>
+                <div class="form-group">
+                    <label asp-for="PlayerName">👤 Nombre del Jugador</label>
+                    <input asp-for="PlayerName" class="form-control" placeholder="Ingresa tu nombre completo" required />
+                    <div class="invalid-feedback">
+                        Por favor, ingresa tu nombre.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BirthDate">📅 Fecha de Nacimiento</label>
+                    <input asp-for="BirthDate" type="date" class="form-control" required />
+                    <div class="invalid-feedback">
+                        Por favor, selecciona tu fecha de nacimiento.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Hobbies">🎨 Hobbies e Intereses</label>
+                    <textarea asp-for="Hobbies" class="form-control" rows="3" placeholder="Cuéntanos sobre tus hobbies y qué te gusta hacer..."></textarea>
+                </div>
+
+                <div class="form-check">
+                    <input asp-for="HasPaid" class="form-check-input" />
+                    <label asp-for="HasPaid" class="form-check-label">
+                        💳 He completado el pago de matrícula
+                    </label>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-register">🚀 Registrarme</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
+
+<script>
+    // Bootstrap validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>

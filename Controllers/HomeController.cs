@@ -11,6 +11,23 @@ public class HomeController : Controller
         return View();
     }
 
+    [HttpPost]
+    public IActionResult Index(GameJamRegistration model)
+    {
+        if (ModelState.IsValid)
+        {
+            if (model.HasPaid)
+            {
+                ViewBag.Message = "Completado su registro.";
+            }
+            else
+            {
+                ViewBag.Message = "Usted aun no ha completado su pago.";
+            }
+        }
+        return View(model);
+    }
+
     public IActionResult Privacy()
     {
         return View();
